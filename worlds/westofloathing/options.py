@@ -5,7 +5,7 @@ from Options import (DefaultOnToggle, Toggle, StartInventoryPool, Choice, Range,
 
 class EnableDLC(Toggle):
     """
-    To use this option, you must own the "Reckonin' at Gun Manor" DLC.
+    To use this option, you MUST own the "Reckonin' at Gun Manor" DLC.
     Disabling this option does disable the DLC even if you have it 
     installed.
     """
