@@ -246,7 +246,7 @@ class RegionLock(Choice):
     Progressive: Region unlocks are sequential, Unlocking in this order; A -> B -> C -> E -> D -> F -> G -> H; if DLC is
     enabled it will unlock with region A so may be available from the begining of the game.
     Chaotic: Regions are tied to an item and can unlock any region at any time. (Note for game balance you will still need
-    to get its normal unlock location)
+    to get its normal unlock location for some locations.)
     """
     internal_name = "region_lock"
     display_name = "Region Lock"
@@ -254,6 +254,21 @@ class RegionLock(Choice):
     option_progressive = 1
     option_chaotic = 2
     default = option_none
+
+class ChaosLockWeight(Range):
+    """
+    Only does anything if Region Lock is set to Chaotic.
+    The intent of this range it to allow the player to choose how "chaotic" chaotic is. 
+    The lower the range value the more chaotic making it more likely that a later region can be randomized into an earlier 
+    sphere.
+    A higher range value will make it more likely to get earlier regions first, but without guaranteeing an order of 
+    unlocks.
+    """
+    internal_name = "chaos_weights"
+    display_name = "Region Lock Chaos Weights"
+    range_start = 0
+    range_end = 100
+    default = 50
 
 @dataclass
 class WOLOptions(PerGameCommonOptions):
@@ -280,12 +295,14 @@ class WOLOptions(PerGameCommonOptions):
     honey_jellybean_enabled: NortonMethodHoneyBean
     norton_quest_enabled: NortonMethodQuest
     region_lock: RegionLock
+    chaos_weights: ChaosLockWeight
 
 
 wol_option_groups = [
     OptionGroup("WOLAP World Options", [
         Horse,
         RegionLock,
+        ChaosLockWeight,
         UnbreakableTools,
         RandomizeGoblintongue
     ], True),

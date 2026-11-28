@@ -10,6 +10,7 @@ class WOLItemData(NamedTuple):
     is_cratesanity: bool = False
     prog_region_lock: bool = False
     region_lock: bool = False
+    chaos_diff: int = 0
     default_starting_gear: bool = False
     extras_eligible: bool = False
 
@@ -607,13 +608,13 @@ item_table: Dict[str, WOLItemData] = {
     "100 Meat": WOLItemData(ItemClassification.filler, {"Currency"}, 5, extras_eligible=True),
     "Stardust": WOLItemData(ItemClassification.progression, {"Consumables", "Potions"}),
     "Progressive Region Unlock": WOLItemData(ItemClassification.progression, {"Region"}, 7, prog_region_lock= True),
-    "Comfortable Saddle": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), #region B unlock
-    "Horse's Nose Plugs": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), # c unlock
-    "Rubber Horse Shoes": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), #d unlock
-    "Horse's Anti-Neigh-Cromancy Amulet": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), #e unlock
-    "Horse's Cool Shades": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), #f unlock
-    "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), #g unlock
-    "Horse's Hoarse Throat Spray": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True), #h unlock
+    "Comfortable Saddle": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=1), #region B unlock
+    "Horse's Nose Plugs": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=2), # c unlock
+    "Rubber Horse Shoes": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=3), #d unlock
+    "Horse's Anti-Neigh-Cromancy Amulet": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=4), #e unlock
+    "Horse's Cool Shades": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=5), #f unlock
+    "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=6), #g unlock
+    "Horse's Hoarse Throat Spray": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=7), #h unlock
 }
 
 starting_gear_list: List[str] = [name for name, data in item_table.items() if data.default_starting_gear]
