@@ -8,6 +8,9 @@ class WOLItemData(NamedTuple):
     is_dlc: bool = False
     is_wandersanity: bool = False
     is_cratesanity: bool = False
+    prog_region_lock: bool = False
+    region_lock: bool = False
+    chaos_diff: int = 0
     default_starting_gear: bool = False
     extras_eligible: bool = False
 
@@ -510,7 +513,7 @@ item_table: Dict[str, WOLItemData] = {
     "Hanky": WOLItemData(ItemClassification.filler, {"Miscellany"}),
     "Herbal Remedy": WOLItemData(ItemClassification.filler, {"Miscellany"}),
     "Infernal Soul Fragment": WOLItemData(ItemClassification.filler, {"Miscellany"}, extras_eligible=True),
-    "Jaw Harp": WOLItemData(ItemClassification.filler, {"Miscellany"}),
+    "Jaw Harp": WOLItemData(ItemClassification.progression, {"Miscellany"}),
     "Miniature Piano": WOLItemData(ItemClassification.filler, {"Miscellany"}),
     "Personalized Gun Manor Shotglass": WOLItemData(ItemClassification.useful, {"Miscellany"}, is_dlc=True),
     "Pocketknife": WOLItemData(ItemClassification.filler, {"Miscellany"}),
@@ -603,7 +606,15 @@ item_table: Dict[str, WOLItemData] = {
     "5000 Meat": WOLItemData(ItemClassification.progression_deprioritized, {"Currency"}, 2),
     "1000 Meat": WOLItemData(ItemClassification.useful, {"Currency"}, 3),
     "100 Meat": WOLItemData(ItemClassification.filler, {"Currency"}, 5, extras_eligible=True),
-    "Stardust": WOLItemData(ItemClassification.progression, {"Consumables", "Potions"})
+    "Stardust": WOLItemData(ItemClassification.progression, {"Consumables", "Potions"}),
+    "Progressive Region Unlock": WOLItemData(ItemClassification.progression, {"Region"}, 7, prog_region_lock= True),
+    "Comfortable Saddle": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=1), #region B unlock
+    "Horse's Nose Plugs": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=2), # c unlock
+    "Rubber Horse Shoes": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=3), #d unlock
+    "Horse's Anti-Neigh-Cromancy Amulet": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=4), #e unlock
+    "Horse's Cool Shades": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=5), #f unlock
+    "Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=6), #g unlock
+    "Horse's Hoarse Throat Spray": WOLItemData(ItemClassification.progression, {"Region"}, region_lock= True, chaos_diff=7), #h unlock
 }
 
 starting_gear_list: List[str] = [name for name, data in item_table.items() if data.default_starting_gear]
@@ -633,7 +644,8 @@ item_categories = {
     "Stench Resistance",
     "Hot Resistance",
     "Cold Resistance",
-    "Currency"
+    "Currency",
+    "Region"
 }
 
 item_name_groups: Dict[str, Set[str]] = {}

@@ -6,8 +6,8 @@ from Options import OptionError
 from .options import wol_option_groups, wol_option_presets, WOLOptions
 from .items import item_table, item_name_groups, item_name_to_id, starting_gear_list, extra_filler_list
 from .locations import location_table, location_name_groups, location_name_to_id
-from .regions import basegame_region_table, combined_dlc_region_table
-from .rules import set_location_rules, set_region_rules
+from .regions import basegame_region_table, combined_dlc_region_table, adjusted_base_region_table, combined_adjusted_dlc_region_table
+from .rules import set_location_rules, set_region_rules, set_region_lock_rules
 
 class WOLLocation(Location):
     game: str = "West of Loathing"
@@ -59,6 +59,8 @@ class WOLWorld(World):
         return slot_data
     #This should allow UT to generate without a yaml
     ut_can_gen_without_yaml = True
+
+    # This now fixes a lot of the indirect condition problems we were having.
     explicit_indirect_conditions = False
 
     def generate_early(self):
@@ -98,6 +100,7 @@ class WOLWorld(World):
                     self.options.honey_jellybean_enabled.value = slot_data["honey_jellybean_enabled"]
                     self.options.norton_quest_enabled.value = slot_data["norton_quest_enabled"]
                     self.options.horse_selection.value = slot_data["horse_selection"]
+                    self.options.region_lock.value = slot_data["region_lock"]
         return
 
     def get_filler_item_name(self) -> str:
@@ -161,6 +164,19 @@ class WOLWorld(World):
                 if data.is_cratesanity:
                     items_to_create[item] = 0
 
+        if self.options.region_lock == self.options.region_lock.option_none:
+            for item, data in item_table.items():
+                if data.region_lock or data.prog_region_lock:
+                    items_to_create[item] = 0
+        elif self.options.region_lock == self.options.region_lock.option_progressive:
+            for item, data, in item_table.items():
+                if data.region_lock:
+                    items_to_create[item] = 0
+        elif self.options.region_lock == self.options.region_lock.option_chaotic:
+            for item, data in item_table.items():
+                if data.prog_region_lock:
+                    items_to_create[item] = 0
+
         for item, quantity in items_to_create.items():
             for _ in range(quantity):
                 wol_items.append(self.create_item(item))
@@ -170,9 +186,71 @@ class WOLWorld(World):
 
         self.multiworld.itempool += wol_items
 
+    def fill_hook(self, progitempool):
+        if self.options.region_lock.value == self.options.region_lock.option_chaotic:
+            weight = self.options.chaos_weights.value
+            name_to_diff: Dict[str, int] = {}
+            index_numbers: List[int] = []
+            indexed_item: List[object] = []
+            debug: List[object] = []
+            weight_results: List[int] = []
+            new_order: List[object] = []
+            for name, data in item_table.items():
+                if data.region_lock:
+                    name_to_diff[name] = data.chaos_diff
+            for index, item in enumerate(progitempool):
+                if ((item.player == self.player) and 
+                    (item.name in name_to_diff)):
+                        index_numbers.append(index)
+                        indexed_item.append(item)
+                        debug.append(item)
+                        result = 1+(7-(name_to_diff[item.name]))*(weight/100)
+                        weight_results.append(result)
+
+            while indexed_item and weight_results:
+                [choice] = self.random.choices(indexed_item, weight_results)
+                remove = indexed_item.index(choice)
+                new_order.append(choice)
+                indexed_item.pop(remove)
+                weight_results.pop(remove)
+
+            for index_order, order in zip(index_numbers, new_order):
+                progitempool[index_order] = order
+
+            self.chaos_debug_weight = weight
+            self.chaos_debug_old = [item.name for item in debug]
+            self.chaos_debug_new = [item.name for item in new_order]
+            self.chaos_debug_indexes = index_numbers.copy()
+
+    def write_spoiler(self, spoiler_handle):
+        if hasattr(self, "chaos_debug_weight"):
+            spoiler_handle.write(
+                f"\nChaotic Region Lock Weighting - Player {self.player}\n"
+            )
+            spoiler_handle.write(
+                f"Selected Weight: {self.chaos_debug_weight}\n"
+            )
+            spoiler_handle.write(
+                f"Original Indexes: {self.chaos_debug_indexes}\n"
+            )
+            spoiler_handle.write("\nOriginal Order:\n")
+
+            for item in self.chaos_debug_old:
+                spoiler_handle.write(f"    {item}\n")
+
+            spoiler_handle.write("\nWeighted Order:\n")
+
+            for item in self.chaos_debug_new:
+                spoiler_handle.write(f"    {item}\n")
+
+                     
     def create_regions(self) -> None:
-        if self.options.dlc_enabled:
+        if self.options.dlc_enabled and not self.options.region_lock.value == 2:
             region_table = combined_dlc_region_table
+        elif not self.options.dlc_enabled and self.options.region_lock.value == 2:
+            region_table = adjusted_base_region_table
+        elif self.options.dlc_enabled and self.options.region_lock.value == 2:
+            region_table = combined_adjusted_dlc_region_table
         else:
             region_table = basegame_region_table
 
@@ -203,6 +281,7 @@ class WOLWorld(World):
 
     def set_rules(self) -> None:
         set_region_rules(self)
+        set_region_lock_rules(self)
         set_location_rules(self)
 
     def fill_slot_data(self) -> Dict[str, Any]:
@@ -226,7 +305,8 @@ class WOLWorld(World):
             "turnip_crown_enabled": self.options.turnip_crown_enabled.value,
             "honey_jellybean_enabled": self.options.honey_jellybean_enabled.value,
             "norton_quest_enabled": self.options.norton_quest_enabled.value,
-            "horse_selection": self.options.horse_selection.value
+            "horse_selection": self.options.horse_selection.value,
+            "region_lock": self.options.region_lock.value
         }
 
         return slot_data

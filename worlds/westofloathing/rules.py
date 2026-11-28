@@ -2,6 +2,7 @@ from ast import And
 from typing import Dict, TYPE_CHECKING
 from worlds.generic.Rules import set_rule, forbid_item, add_rule
 from BaseClasses import CollectionState
+from .regions import map_region_ref_table
 if TYPE_CHECKING:
     from . import WOLWorld
 
@@ -139,28 +140,27 @@ def can_get_breadwood_lumber(state: CollectionState, world: "WOLWorld") -> bool:
     if not state.can_reach_region("Breadwood", player): return False
 
     need = 5
+
     if world.options.bridge_quest_enabled:
         if world.options.all_breadwood_quests:
-            need = 7 
+            need = 7
 
-    if world.options.breadwood_bridge_enabled:
-        if world.options.bridge_quest_enabled:
-            ghostwoodQuest = (state.has("NE North Central Logging Permit", player) and 
+        ghostwoodQuest = (state.has("NE North Central Logging Permit", player) and 
                           state.can_reach_location("Ghostwood Town Hall - Permit Finally Processed", player))
-            mail = (state.has("Breadwood's Missing Mail", player) and
-                    state.can_reach_location("Chuck's House Cellar - Mail Bag", player))
-            yeast = (state.has("Half A Ton Of Yeast", player) and
-                     state.can_reach_location("Ol' Schmaltz Brewery - Deceased Yeast Beast", player))
-            bread = (state.has("Forty Loaves Of Bread", player) and
-                     state.can_reach_location("Baker Boys' Hideout - Bread Recovered", player))
-            book = (state.has("Overdue Breadwood Book", player) and
-                    state.can_reach_location("Alexandria Ranch - Smoldering Book Pile", player))
-        else:
-            ghostwoodQuest = state.has("NE North Central Logging Permit", player)
-            mail = state.has("Breadwood's Missing Mail", player)
-            yeast = state.has("Half A Ton Of Yeast", player)
-            bread = state.has("Forty Loaves Of Bread", player)
-            book = state.has("Overdue Breadwood Book", player)
+        mail = (state.has("Breadwood's Missing Mail", player) and
+                state.can_reach_location("Chuck's House Cellar - Mail Bag", player))
+        yeast = (state.has("Half A Ton Of Yeast", player) and
+                 state.can_reach_location("Ol' Schmaltz Brewery - Deceased Yeast Beast", player))
+        bread = (state.has("Forty Loaves Of Bread", player) and
+                 state.can_reach_location("Baker Boys' Hideout - Bread Recovered", player))
+        book = (state.has("Overdue Breadwood Book", player) and
+                state.can_reach_location("Alexandria Ranch - Smoldering Book Pile", player))
+    else:
+        ghostwoodQuest = state.has("NE North Central Logging Permit", player)
+        mail = state.has("Breadwood's Missing Mail", player)
+        yeast = state.has("Half A Ton Of Yeast", player)
+        bread = state.has("Forty Loaves Of Bread", player)
+        book = state.has("Overdue Breadwood Book", player)
 
     count = 0 
     count += (
@@ -269,7 +269,22 @@ def can_goal(state: CollectionState, world: "WOLWorld") -> bool:
     options = world.options
     vanilla = options.norton_quest_enabled
 
-    if not state.can_reach_region("Frisco", player): return False
+    if options.region_lock.value != options.region_lock.option_chaotic:
+        if not state.can_reach_region("Frisco", player):
+            return False
+        chaos = True #needs to be true so the bool dosent freak out with the goal condition.
+    else:
+        if (not state.can_reach_region("Frisco", player) and
+            not state.can_reach_region("Railroad Camp (West)", player) and
+            not state.can_reach_region("Railroad Camp (East)", player)):
+            return False
+        chaos = ( #basically if chaos is active we are still gating the goal behind the main quests completion so the player still will need to get the items and their gates to get the train to frisco to start nortons last quest for goal.
+            (state.has("A Year's Supply Of Dynamite", player) and
+             state.has("Comfortable Saddle", player)) and
+            (state.has("Horse's Anti-Neigh-Cromancy Amulet", player) and
+             can_build_bridge(state, world)) and
+            state.has("Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)", player) #the check for nortons item comes later in this helper.
+        )
 
     if options.honey_jellybean_enabled:
         if vanilla:
@@ -312,12 +327,62 @@ def can_goal(state: CollectionState, world: "WOLWorld") -> bool:
     else: el = False
 
     return (
-        jellybean or
+        (jellybean or
         turnip or
         gold or
         necro or
-        el
+        el) and
+        chaos
     )
+
+def set_region_lock_rules(world: "WOLWorld") -> None:
+    player = world.player
+    region_lock = world.options.region_lock
+    regions = map_region_ref_table
+
+    if region_lock.value == region_lock.option_progressive:
+        for region, region_locations in regions.items():
+            if region == "Region A":
+                continue #Region A is unlocked by default for the Region Lock, Anything in my ref table in Region A will need to keep its current access rules
+            for region_name in region_locations:
+                for entrance in world.get_region(region_name).entrances:
+                    match region:
+                        case "Region B":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 1))
+                        case "Region C":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 2))
+                        case "Region D":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 4)) #Intentional, Region E unlocks before D can be accessed.
+                        case "Region E":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 3))
+                        case "Region F":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 5))
+                        case "Region G":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 6))
+                        case "Region H":
+                            add_rule(entrance, lambda state: state.has("Progressive Region Unlock", player, 7))
+
+    if region_lock.value == region_lock.option_chaotic:
+        for region, region_locations in regions.items():
+            if region == "Region A":
+                continue
+            for region_name in region_locations:
+                for entrance in world.get_region(region_name).entrances:
+                    match region:
+                        case "Region B":
+                            add_rule(entrance, lambda state: state.has("Comfortable Saddle", player))
+                        case "Region C":
+                            add_rule(entrance, lambda state: state.has("Horse's Nose Plugs", player))
+                        case "Region D":
+                            add_rule(entrance, lambda state: state.has("Rubber Horse Shoes", player))
+                        case "Region E":
+                            add_rule(entrance, lambda state: state.has("Horse's Anti-Neigh-Cromancy Amulet", player))
+                        case "Region F":
+                            add_rule(entrance, lambda state: state.has("Horse's Cool Shades", player))
+                        case "Region G":
+                            add_rule(entrance, lambda state: state.has("Horse's H.O.R.S.E Badge (Horses Organization of Real Safety Enthusiests)", player))
+                        case "Region H":
+                            add_rule(entrance, lambda state: state.has("Horse's Hoarse Throat Spray", player))
 
 def set_region_rules(world: "WOLWorld") -> None:
     player = world.player
@@ -394,7 +459,7 @@ def set_region_rules(world: "WOLWorld") -> None:
         lambda state: (state.has_group("Necromancer Clues", player, 5) and
                        state.can_reach_region("The Perfessor's House", player) and
                        state.has("Mycology, Yourcology", player))
-
+    
     world.get_entrance("Railroad Camp (West) -> Frisco").access_rule = \
         lambda state: can_build_bridge(state, world)
     #this just didnt work, setting explicit_indirect_conditions to false fixed the issue...
@@ -416,10 +481,8 @@ def set_region_rules(world: "WOLWorld") -> None:
     #if world.options.necro_bridge_enabled or world.options.breadwood_bridge_enabled:
         #world.multiworld.register_indirect_condition(world.get_region("Fort Memoriam"), world.get_entrance("Railroad Camp (West) -> Frisco"))
 
-        
-
     world.get_entrance("Frisco -> Wasco's Comedy Shack").access_rule = \
-        lambda state: state.has("Comedy Flier", player)
+        lambda state: state.has("Comedy Flier", player)        
 
     world.get_entrance("Abandoned Mine -> Abandoned Mine (Inside)").access_rule = \
         lambda state:  (state.has("Monkey Wrench", player) or
@@ -491,6 +554,12 @@ def set_location_rules(world: "WOLWorld") -> None:
                             can_get_murder_pepper(state, world) and
                             state.has("Saute Knife", player) and
                             state.has("Dave's Secret Sauce Recipe", player)))
+    set_rule(world.get_location("Dirtwater Band - Watch The Aristocrats Play (Ring The Bell)"),
+             lambda state: state.can_reach_location("Dirtwater Band - Recruit Wasco", player) and
+                           state.can_reach_location("Dirtwater Band - Recruit Jaw Harp Player", player) and
+                           state.can_reach_location("Dirtwater Band - Recruit Washboard Player", player) and
+                           state.can_reach_location("Dirtwater Band - Recruit Guitar Man", player) and
+                           state.can_reach_location("Dirtwater Band - Recruit Booper", player))
     set_rule(world.get_location("Dirtwater Post Office - Postal Codes"),
              lambda state: state.can_reach_region("Postal Way Station", player))
     set_rule(world.get_location("Dirtwater Post Office - P.O. Box 114"),
@@ -585,7 +654,11 @@ def set_location_rules(world: "WOLWorld") -> None:
                             state.has("Gustavson Gulch Treasure Cave Key", player) or
                             state.has("Gustavson Gulch Treasure Cave Key (Spare)", player))
     set_rule(world.get_location("Railroad Camp (East) - Rock Monster's Remains (Dr. Morton's Quest)"),
-             lambda state: state.can_reach_region("Frisco", player))
+             lambda state: (state.can_reach_region("Frisco", player) and
+                            state.can_reach_region("Map Region B", player) and
+                            state.has("A Year's Supply Of Dynamite", player)))
+    set_rule(world.get_location("Year Supply of Dynamite Crafted - 52 Dynamite"),
+             lambda state: state.can_reach_region("Map Region B", player))
     set_rule(world.get_location("Kaye Ridge Mine (Level 2) - Triangular Stones"),
              lambda state: (state.has("A Length Of Rope", player) and
                             state.has("Shovel", player) and
@@ -732,7 +805,10 @@ def set_location_rules(world: "WOLWorld") -> None:
     set_rule(world.get_location("Curly's Cairn (Alexandria Ranch) - Under the Cairn"),
              lambda state: state.has("Progressive Curly's Meat", player, 1))
     set_rule(world.get_location("Roy Bean's House - Honey Bean"),
-             lambda state: state.can_reach_region("Frisco", player))
+             lambda state: (state.can_reach_region("Frisco", player) and
+                            (state.has("A Year's Supply Of Dynamite", player) and
+                             state.can_reach_region("Map Region B", player)) and
+                            can_build_bridge(state, world)))
     set_rule(world.get_location("Jelly Bean Thieves' Hideout - Crate Beside Bed"),
              lambda state: state.has("Crowbar", player))
     set_rule(world.get_location("Shroomcave - First Magic Mushroom"),
@@ -752,6 +828,8 @@ def set_location_rules(world: "WOLWorld") -> None:
                             state.can_reach_region("Fort of Darkness", player))) #To trade for Dirtihippica extract
     set_rule(world.get_location("Fort of Darkness (First Tent) - Free Mushroom"),
              lambda state: state.has("Mind Your Meat", player))
+    set_rule(world.get_location("Dirtwater Band - Recruit Jaw Harp Player"),
+             lambda state: state.has("Jaw Harp", player))
     set_rule(world.get_location("Fort of Darkness (Fifth Tent) - Gun Safe"),
              lambda state: state.has("Get Crackin': A Guide To Modern Safes", player))
     set_rule(world.get_location("Fort of Darkness - Temporal Rift"),
@@ -1071,17 +1149,47 @@ def set_location_rules(world: "WOLWorld") -> None:
 
     if options.crate_sanity:
         set_rule(world.get_location("Crate Sanity - 3rd Medical Container"),
-                     lambda state: state.has("Crowbar", player) or
-                                   state.has("Locks And How To Pick Them", player) or
-                                   state.can_reach_region("Map Region D", player))
+                     lambda state: (state.has("Crowbar", player) and
+                                    (state.can_reach_region("Map Region B", player) or
+                                     state.can_reach_region("Map Region C", player) or
+                                     state.can_reach_region("Map Region E", player) or
+                                     state.can_reach_region("Map Region F", player) or #this lets us open the crates without getting angry...
+                                     state.can_reach_region("Map Region G", player) or
+                                     state.can_reach_region("Map Region H", player))) or
+
+                                   (state.has("Locks And How To Pick Them", player) and
+                                    state.can_reach_region("Map Region B", player)) or
+                                    
+                                   state.can_reach_region("Map Region D", player)) #or 
+                                   #state.can_reach_region("Map Region F", player))# Lets not include this, and instead make it glitched logic. player will need to gain anger over and over again to do it this way
         set_rule(world.get_location("Crate Sanity - 6th Medical Container"),
-                     lambda state: state.has("Crowbar", player) or
-                                   state.has("Locks And How To Pick Them", player) or
-                                   state.can_reach_region("Map Region D", player))
+                     lambda state: (state.has("Crowbar", player) and
+                                    (state.can_reach_region("Map Region B", player) or
+                                     state.can_reach_region("Map Region C", player) or
+                                     state.can_reach_region("Map Region E", player) or
+                                     state.can_reach_region("Map Region F", player) or #this lets us open the crates without getting angry...
+                                     state.can_reach_region("Map Region G", player) or
+                                     state.can_reach_region("Map Region H", player))) or
+
+                                   (state.has("Locks And How To Pick Them", player) and
+                                    state.can_reach_region("Map Region B", player)) or
+                                    
+                                   state.can_reach_region("Map Region D", player)) #or 
+                                   #state.can_reach_region("Map Region F", player))# Lets not include this, and instead make it glitched logic. player will need to gain anger over and over again to do it this way
         set_rule(world.get_location("Crate Sanity - 9th Medical Container"),
-                     lambda state: state.has("Crowbar", player) or
-                                   state.has("Locks And How To Pick Them", player) or
-                                   state.can_reach_region("Map Region D", player))
+                     lambda state: (state.has("Crowbar", player) and
+                                    (state.can_reach_region("Map Region B", player) or
+                                     state.can_reach_region("Map Region C", player) or
+                                     state.can_reach_region("Map Region E", player) or
+                                     state.can_reach_region("Map Region F", player) or #this lets us open the crates without getting angry...
+                                     state.can_reach_region("Map Region G", player) or
+                                     state.can_reach_region("Map Region H", player))) or
+
+                                   (state.has("Locks And How To Pick Them", player) and
+                                    state.can_reach_region("Map Region B", player)) or
+                                    
+                                   state.can_reach_region("Map Region D", player)) #or 
+                                   #state.can_reach_region("Map Region F", player))# Lets not include this, and instead make it glitched logic. player will need to gain anger over and over again to do it this way 
         set_rule(world.get_location("Crate Sanity - 5th El Vibrato Container"),
                      lambda state: state.has("Progressive El Vibrato Device", player, 2))
         set_rule(world.get_location("Crate Sanity - 7th El Vibrato Container"),
