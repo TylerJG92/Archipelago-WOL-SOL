@@ -186,7 +186,7 @@ class WOLWorld(World):
 
         self.multiworld.itempool += wol_items
 
-    def fill_hook(self, progitempool):
+    def fill_hook(self, progitempool, usefulitempool, filleritempool, fill_locations):
         if self.options.region_lock.value == self.options.region_lock.option_chaotic:
             weight = self.options.chaos_weights.value
             name_to_diff: Dict[str, int] = {}
