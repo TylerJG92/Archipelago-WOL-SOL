@@ -42,7 +42,7 @@ class CrateSanity(DefaultOnToggle):
     """
     Originally called "Progressive Loot"
     Enables checks to be located in a variety of crates located throught the game.
-    Crates include: Ranch crates, Grave crates, Medical crates and El Vibrato Crates.
+    Crates include: Army crates, Ranch crates, Grave crates, Medical crates and El Vibrato Crates.
     If disabled these crates will contain their original or adjacent items to the vanilla game. Special items only will be excluded from the randomize pool.
     Note: Some items need to remain in the randomizer, If disabled the items that remain will be replaced with Meat instead.
     """
@@ -95,7 +95,7 @@ class Horse(Choice):
 class BridgeMethodElVibrato(DefaultOnToggle):
     """
     This option if enabled will allow the "El Vibrato Model Bridge" to remain in the item randomized pool.
-    If dissabled the item will be removed from the pool and thus you cannot use this option to progress to Frisco with.
+    If disabled the item will be removed from the pool and thus you cannot use this option to progress to Frisco with.
 
     Note: At least 1 Bridge Method option must be selected.
     """
@@ -233,7 +233,7 @@ class NortonMethodQuest(Toggle):
     Turnip will be turned off if this option is selected with the listed Norton Method.
 
     Norton Method: Honey Jelly Bean will require the player be able reach the check location "Roy Bean's House - 
-    Honey Bean" to be able to use enter the Train Heist quest.
+    Honey Bean" to be able to enter the Train Heist quest.
     """
     internal_name = "norton_quest_enabled"
     display_name = "Require Vanilla Completions for Norton?"
