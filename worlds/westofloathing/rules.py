@@ -141,7 +141,7 @@ def has_elv_battery_source(state: CollectionState, world: "WOLWorld") -> bool:
              state.can_reach_region("Map Region B", player)
             ) or
             ( #Can farm them in the Curious Abandoned Well or from Region D encounters
-             state.has("Progressive El Vibrato Decice", player, 2) and
+             state.has("Progressive El Vibrato Device", player, 2) and
              (state.can_reach_region("Map Region D", player) or 
               state.can_reach_region("Map Region F", player) or
               state.can_reach_region("Map Region G", player) or
