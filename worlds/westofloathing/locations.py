@@ -236,7 +236,7 @@ location_table: Dict[str, WOLLocationData] = {
     "Soupstock Lode (Level 1) - Workbench Toolbox (Item 1)": WOLLocationData("Soupstock Lode", "Soupstock Lode"),
     "Soupstock Lode (Level 1) - Workbench Toolbox (Item 2)": WOLLocationData("Soupstock Lode", "Soupstock Lode"),
     "Soupstock Lode (Level 1) - Bean-Iron Deposit (Bottom Left)": WOLLocationData("Soupstock Lode", "Soupstock Lode"),
-    "Soupstock Lode (Elevator Room) - Knapsack": WOLLocationData("El Vibrato Chamber (SL)", "El Vibrato Chamber (SL)"),
+    "Soupstock Lode (Elevator Room) - Knapsack": WOLLocationData("Soupstock Lode", "Soupstock Lode"),
     "El Vibrato Chamber (Soupstock Lode) - Chest": WOLLocationData("El Vibrato Chamber (SL)", "El Vibrato Chamber (SL)"),
     "El Vibrato Chamber (Soupstock Lode) - Vending Machine KROKUZ CHOTAZAK": WOLLocationData("El Vibrato Chamber (SL)", "El Vibrato Chamber (SL)"),
     "El Vibrato Chamber (Soupstock Lode) - Vending Machine KROKUZ GACHAKUZ": WOLLocationData("El Vibrato Chamber (SL)", "El Vibrato Chamber (SL)"),

@@ -121,15 +121,31 @@ def has_cold_resistance(state: CollectionState, world: "WOLWorld") -> bool:
             #Can also get it from Beer-Battered Hot Dogs but those are easily missable and would be a pain for logic
            )
 
+def has_elv_key_source(state: CollectionState, world: "WOLWorld") -> bool:
+    player = world.player
+
+    return (
+            (state.has("Progressive El Vibrato Device", player, 1) and
+            state.can_reach_region("Map Region B", player)) or
+            (state.has("Progressive El Vibrato Device", player, 2) and
+             (state.can_reach_region("Map Region D", player) or
+              state.can_reach_region("Map Region E", player)))
+    )
+
 def has_elv_battery_source(state: CollectionState, world: "WOLWorld") -> bool:
     player = world.player
 
     return (
             (
-             state.has("Progressive El Vibrato Device", player, 3) # The 3rd item is now the "device" that give batteries when given to the perfessor, first is unlocking the perfessors house and the second is the transponder.
+             state.has("Progressive El Vibrato Device", player, 3) and # The 3rd item is now the "device" that give batteries when given to the perfessor, first is unlocking the perfessors house and the second is the transponder.
+             state.can_reach_region("Map Region B", player)
             ) or
             ( #Can farm them in the Curious Abandoned Well or from Region D encounters
-             state.can_reach_region("Curious Abandoned Well", player) #since transponder is required to get to here and is required anyway to get batteries from regions D & E, might as well see if the player can get here instead.
+             state.has("Progressive El Vibrato Decice", player, 2) and
+             (state.can_reach_region("Map Region D", player) or 
+              state.can_reach_region("Map Region F", player) or
+              state.can_reach_region("Map Region G", player) or
+              state.can_reach_region("Map Region H", player)) 
             )
            )
 
@@ -227,6 +243,8 @@ def can_build_bridge(state: CollectionState, world: "WOLWorld") -> bool:
     player = world.player
 
     if not state.can_reach_region("Railroad Camp (West)", player): return False
+    if world.options.region_lock.value != world.options.region_lock.option_none:
+        if not state.can_reach_region("Railroad Camp (East)", player): return False
 
     return (can_get_el_vib_bridge(state, world) or
             can_get_bone_bridge(state, world) or 
@@ -245,7 +263,7 @@ def can_get_murder_pepper(state: CollectionState, world: "WOLWorld") -> bool:
 def haystack_sanity_count(state: CollectionState, world: "WOLWorld") -> int:
     player = world.player
 
-    count = 4 #6 is the total number available from the very beginning of the game, but seeing as I am planning on Region-Lock soon, im setting it at 4, family farm and sterns ranch for region A.
+    count = 4 # the number of haystacks available from Region A only for Region Lock players.
 
     count += (
         state.can_reach_region("Butterfield Ranch", player) +
@@ -516,9 +534,12 @@ def set_region_rules(world: "WOLWorld") -> None:
     #world.multiworld.register_indirect_condition(world.get_region("The Great Garbanzo's Hideout"), world.get_entrance("Miscellaneous -> Master Cookery Crafting"))
 
     
-    world.get_entrance("Soupstock Lode -> El Vibrato Chamber (SL)").access_rule = \
-        lambda state: ((state.has("Percussive Maintenance", player) or state.has("Monkey Wrench", player)) and
-                        state.has("Pickaxe", player))
+    world.get_entrance("Soupstock Lode -> Soupstock Lode (Elevator Fixed)").access_rule = \
+        lambda state: (state.has("Percussive Maintenance", player) or
+                        state.has("Monkey Wrench", player))
+    world.get_entrance("Soupstock Lode (Elevator Fixed) -> El Vibrato Chamber (SL)").access_rule = \
+        lambda state: (state.has("Pickaxe", player) and 
+                       state.has("Progressive El Vibrato Device", player, 2))
 
     world.get_entrance("Frisco -> End Credits").access_rule = \
         lambda state: can_goal(state, world)
@@ -699,13 +720,13 @@ def set_location_rules(world: "WOLWorld") -> None:
                             state.has("Pickaxe", player)))
     set_rule(world.get_location("El Vibrato Chamber (Lost Dutch Oven Mine) [Stench Resistance] - Leftmost Box"),
              lambda state: (has_stench_resistance(state, world) and
-                            state.has("Progressive El Vibrato Device", player, 2)))
+                            has_elv_key_source(state, world)))
     set_rule(world.get_location("El Vibrato Chamber (Lost Dutch Oven Mine) [Stench Resistance] - Locked Box"),
              lambda state: (has_stench_resistance(state, world) and
-                            state.has("Progressive El Vibrato Device", player, 2)))
+                            has_elv_key_source(state, world)))
     set_rule(world.get_location("El Vibrato Ruin (Lost Dutch Oven Mine) [Stench Resistance] - Cylinder"),
              lambda state: (has_stench_resistance(state, world) and
-                            state.has("Progressive El Vibrato Device", player, 2) and
+                            has_elv_key_source(state, world) and
                             has_elv_battery_source(state, world)))
     set_rule(world.get_location("Fort Alldead [Stench Resistance] - Trash Can"),
              lambda state: has_stench_resistance(state, world))
@@ -778,20 +799,16 @@ def set_location_rules(world: "WOLWorld") -> None:
              lambda state: state.has("Locks And How To Pick Them", player))
     set_rule(world.get_location("Soupstock Lode (Level 1) - Bean-Iron Deposit (Bottom Left)"),
              lambda state: state.has("Beans Illustrated", player) and state.has("Pickaxe", player))
-    set_rule(world.get_location("El Vibrato Chamber (Soupstock Lode) - Chest"),
-             lambda state: state.has("Progressive El Vibrato Device", player, 2))
+    #set_rule(world.get_location("El Vibrato Chamber (Soupstock Lode) - Chest"),
+             #lambda state: state.has("Progressive El Vibrato Device", player, 2))
     set_rule(world.get_location("El Vibrato Chamber (Soupstock Lode) - Vending Machine KROKUZ CHOTAZAK"),
-             lambda state: state.has("Progressive El Vibrato Device", player, 2) and
-                           state.has("El Vibrato Fluid x5", player))
+             lambda state: state.has("El Vibrato Fluid x5", player))
     set_rule(world.get_location("El Vibrato Chamber (Soupstock Lode) - Vending Machine KROKUZ GACHAKUZ"),
-             lambda state: state.has("Progressive El Vibrato Device", player, 2) and
-                           state.has("El Vibrato Fluid x5", player))
+             lambda state: state.has("El Vibrato Fluid x5", player))
     set_rule(world.get_location("El Vibrato Chamber (Soupstock Lode) - Vending Machine KROKUZ NOHONOKSTA"),
-             lambda state: state.has("Progressive El Vibrato Device", player, 2) and
-                           state.has("El Vibrato Fluid x5", player))
+             lambda state: state.has("El Vibrato Fluid x5", player))
     set_rule(world.get_location("El Vibrato Chamber (Soupstock Lode) - Vending Machine KROKUZ TASTA STAZAK"),
-             lambda state: state.has("Progressive El Vibrato Device", player, 2) and
-                           state.has("El Vibrato Fluid x5", player))
+             lambda state: state.has("El Vibrato Fluid x5", player))
     set_rule(world.get_location("Military Cemetery - 2nd Lt. 69th Innuendo Div. (Combat)"),
              lambda state: state.has("Shovel", player))
     set_rule(world.get_location("Fort Memoriam Barracks [Stench Resistance] - Trash Pile"),

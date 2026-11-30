@@ -189,6 +189,8 @@ class WOLWorld(World):
     def fill_hook(self, progitempool, usefulitempool, filleritempool, fill_locations):
         if self.options.region_lock.value == self.options.region_lock.option_chaotic:
             weight = self.options.chaos_weights.value
+            if weight == 0:
+                return
             name_to_diff: Dict[str, int] = {}
             index_numbers: List[int] = []
             indexed_item: List[object] = []
@@ -217,32 +219,33 @@ class WOLWorld(World):
             for index_order, order in zip(index_numbers, new_order):
                 progitempool[index_order] = order
 
-            self.chaos_debug_weight = weight
-            self.chaos_debug_old = [item.name for item in debug]
-            self.chaos_debug_new = [item.name for item in new_order]
-            self.chaos_debug_indexes = index_numbers.copy()
-
-    def write_spoiler(self, spoiler_handle):
-        if hasattr(self, "chaos_debug_weight"):
-            spoiler_handle.write(
-                f"\nChaotic Region Lock Weighting - Player {self.player}\n"
-            )
-            spoiler_handle.write(
-                f"Selected Weight: {self.chaos_debug_weight}\n"
-            )
-            spoiler_handle.write(
-                f"Original Indexes: {self.chaos_debug_indexes}\n"
-            )
-            spoiler_handle.write("\nOriginal Order:\n")
-
-            for item in self.chaos_debug_old:
-                spoiler_handle.write(f"    {item}\n")
-
-            spoiler_handle.write("\nWeighted Order:\n")
-
-            for item in self.chaos_debug_new:
-                spoiler_handle.write(f"    {item}\n")
-
+############################################################################# AI Generated code, to be removed. Intention is to log how the chaos weights
+            self.chaos_debug_weight = weight                                # are effecting Generation. TODO Remove in the NEAR future.
+            self.chaos_debug_old = [item.name for item in debug]            #
+            self.chaos_debug_new = [item.name for item in new_order]        #
+            self.chaos_debug_indexes = index_numbers.copy()                 #
+                                                                            #
+    def write_spoiler(self, spoiler_handle):                                #
+        if hasattr(self, "chaos_debug_weight"):                             #
+            spoiler_handle.write(                                           #
+                f"\nChaotic Region Lock Weighting - Player {self.player}\n" #
+            )                                                               #
+            spoiler_handle.write(                                           #
+                f"Selected Weight: {self.chaos_debug_weight}\n"             #
+            )                                                               #
+            spoiler_handle.write(                                           #
+                f"Original Indexes: {self.chaos_debug_indexes}\n"           #
+            )                                                               #
+            spoiler_handle.write("\nOriginal Order:\n")                     #
+                                                                            #
+            for item in self.chaos_debug_old:                               #
+                spoiler_handle.write(f"    {item}\n")                       #
+                                                                            #
+            spoiler_handle.write("\nWeighted Order:\n")                     #
+                                                                            #
+            for item in self.chaos_debug_new:                               #
+                spoiler_handle.write(f"    {item}\n")                       #
+#############################################################################
                      
     def create_regions(self) -> None:
         if self.options.dlc_enabled and not self.options.region_lock.value == 2:
