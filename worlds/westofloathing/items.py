@@ -539,7 +539,7 @@ item_table: Dict[str, WOLItemData] = {
     "Goblin Sandwich x5": WOLItemData(ItemClassification.filler, {"Consumables", "Food"}, extras_eligible=True),
     "Goblin Chicory x3": WOLItemData(ItemClassification.filler, {"Consumables", "Potions"}, extras_eligible=True),
     "Goblin Flapjacks x2": WOLItemData(ItemClassification.filler, {"Consumables", "Food"}, extras_eligible=True),
-    "A Length Of Rope": WOLItemData(ItemClassification.progression, {"Miscellany"}),
+    "A Length Of Rope": WOLItemData(ItemClassification.filler, {"Miscellany"}, extras_eligible=True),
     "Tainted Milk x3": WOLItemData(ItemClassification.filler, {"Consumables", "Potions"}, extras_eligible=True),
     "Gold Tooth x3": WOLItemData(ItemClassification.progression, {"Miscellany"}, extras_eligible=True),
     "Potted Meat": WOLItemData(ItemClassification.filler, {"Consumables", "Food"}, extras_eligible=True),

@@ -454,8 +454,7 @@ def set_region_rules(world: "WOLWorld") -> None:
         lambda state: state.has("Progressive El Vibrato Device", player, 2)
 
     world.get_entrance("Curious Abandoned Well -> Curious Abandoned Well Facility").access_rule = \
-        lambda state: (state.has("A Length Of Rope", player) and
-                       state.can_reach_location("El Vibrato Ruin (Lost Dutch Oven Mine) [Stench Resistance] - Cylinder", player) and
+        lambda state: (state.can_reach_location("El Vibrato Ruin (Lost Dutch Oven Mine) [Stench Resistance] - Cylinder", player) and
                        state.has("Progressive El Vibrato Cylinder", player, 1))
 
     world.get_entrance("Postal Way Station -> Chuck's House").access_rule = \
@@ -681,15 +680,11 @@ def set_location_rules(world: "WOLWorld") -> None:
     set_rule(world.get_location("Year Supply of Dynamite Crafted - 52 Dynamite"),
              lambda state: state.can_reach_region("Map Region B", player))
     set_rule(world.get_location("Kaye Ridge Mine (Level 2) - Triangular Stones"),
-             lambda state: (state.has("A Length Of Rope", player) and
-                            state.has("Shovel", player) and
+             lambda state: (state.has("Shovel", player) and
                             state.can_reach_region("Butterfield Ranch", player)))
     set_rule(world.get_location("Kaye Ridge Mine (Level 2) - Bean-Iron Deposit"),
-             lambda state: (state.has("A Length Of Rope", player) and
-                            state.has("Beans Illustrated", player) and
+             lambda state: (state.has("Beans Illustrated", player) and
                             state.has("Pickaxe", player)))
-    set_rule(world.get_location("Kaye Ridge Mine (Level 3) - Pick-Head"),
-             lambda state: state.has("A Length Of Rope", player))
     set_rule(world.get_location("Butterfield Ranch Barn - Milk Shelf"),
              lambda state: state.has("Locks And How To Pick Them", player))
     set_rule(world.get_location("Butterfield Ranch Barn - Toybox"),

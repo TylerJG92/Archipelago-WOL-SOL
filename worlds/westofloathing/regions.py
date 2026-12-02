@@ -139,9 +139,9 @@ basegame_region_table: Dict[str, Set[str]] = {
 map_region_ref_table: Dict[str, Set[str]] = {
     "Region A": {"Dirtwater", "Desert House", "Cavern Canyon", "Map Region A", "The Daveyard", "Fort Cowardice", "Tony's Boots", "Murray's Curiosity & Bean",
                  "Grady's Fine Leather Goods", "Alexandria's Bookstore", "Shaggy Dog Cave", "Silversmith's House", "Stearns Ranch", "Snakepit Mine", 
-                 "Buttonwillow's Store", "Fort Cowardice", "Wanderin' Sally's Camp", "Random Encounters A", "Danny's Tannery", "Gun Manor"},
+                 "Buttonwillow's Store", "Fort Cowardice", "Wanderin' Sally's Camp", "Random Encounters A", "Danny's Tannery", "The Perfessor's House", "Gun Manor"},
     "Region B": {"Random Encounters B", "Map Region B", "Butterfield Ranch", "Kaye Ridge Mine", "Dynamite Dan's", "Snake Spring", "Old Mission",
-                 "Destroyed Campsite", "The Big Apple", "Clown Campsite", "Gustavson Gulch", "Railroad Camp (East)", "The Perfessor's House"},
+                 "Destroyed Campsite", "The Big Apple", "Clown Campsite", "Gustavson Gulch", "Railroad Camp (East)"},
     "Region C": {"Random Encounters C", "Map Region C", "Rescue Mission", "Fort Alldead", "Lazy-A Dude Ranch", "Humming Cave", "Circus", "Lost Dutch Oven Mine", 
                  "The Potemkin Gang", "Old Millinery", "Abandoned Pickle Factory", "The Silver Plater"},
     "Region D": {"Random Encounters D", "Map Region D", "Alexandria Ranch", "Curious Abandoned Well", "Curious Copse", "Fort Treason", "Ghostwood",

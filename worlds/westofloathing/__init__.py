@@ -194,7 +194,6 @@ class WOLWorld(World):
             name_to_diff: Dict[str, int] = {}
             index_numbers: List[int] = []
             indexed_item: List[object] = []
-            debug: List[object] = []
             weight_results: List[int] = []
             new_order: List[object] = []
             for name, data in item_table.items():
@@ -205,7 +204,6 @@ class WOLWorld(World):
                     (item.name in name_to_diff)):
                         index_numbers.append(index)
                         indexed_item.append(item)
-                        debug.append(item)
                         result = 1+(7-(name_to_diff[item.name]))*(weight/100)
                         weight_results.append(result)
 
@@ -218,34 +216,6 @@ class WOLWorld(World):
 
             for index_order, order in zip(index_numbers, new_order):
                 progitempool[index_order] = order
-
-############################################################################# AI Generated code, to be removed. Intention is to log how the chaos weights
-            self.chaos_debug_weight = weight                                # are effecting Generation. TODO Remove in the NEAR future.
-            self.chaos_debug_old = [item.name for item in debug]            #
-            self.chaos_debug_new = [item.name for item in new_order]        #
-            self.chaos_debug_indexes = index_numbers.copy()                 #
-                                                                            #
-    def write_spoiler(self, spoiler_handle):                                #
-        if hasattr(self, "chaos_debug_weight"):                             #
-            spoiler_handle.write(                                           #
-                f"\nChaotic Region Lock Weighting - Player {self.player}\n" #
-            )                                                               #
-            spoiler_handle.write(                                           #
-                f"Selected Weight: {self.chaos_debug_weight}\n"             #
-            )                                                               #
-            spoiler_handle.write(                                           #
-                f"Original Indexes: {self.chaos_debug_indexes}\n"           #
-            )                                                               #
-            spoiler_handle.write("\nOriginal Order:\n")                     #
-                                                                            #
-            for item in self.chaos_debug_old:                               #
-                spoiler_handle.write(f"    {item}\n")                       #
-                                                                            #
-            spoiler_handle.write("\nWeighted Order:\n")                     #
-                                                                            #
-            for item in self.chaos_debug_new:                               #
-                spoiler_handle.write(f"    {item}\n")                       #
-#############################################################################
                      
     def create_regions(self) -> None:
         if self.options.dlc_enabled and not self.options.region_lock.value == 2:
@@ -266,8 +236,10 @@ class WOLWorld(World):
             region.add_exits(exits)
 
         for location_name, location_id in self.location_name_to_id.items():
+            pale_horse = (self.options.horse_selection.value == self.options.horse_selection.option_pale_horse)
             if ((not self.options.dlc_enabled and location_table[location_name].is_dlc) or
                 (not self.options.wander_sanity and location_table[location_name].is_wandersanity) or
+                (not pale_horse and location_table[location_name].pale_horse_only) or
                 (not self.options.crate_sanity and location_table[location_name].is_cratesanity) or
                 (not self.options.haystack_sanity and location_table[location_name].is_haystacksanity)):
                 continue

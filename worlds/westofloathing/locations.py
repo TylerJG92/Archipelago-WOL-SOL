@@ -6,6 +6,7 @@ class WOLLocationData(NamedTuple):
     categories: Set[str] = {}
     is_dlc: bool = False
     is_wandersanity: bool = False
+    pale_horse_only: bool = False
     is_cratesanity: bool = False
     is_haystacksanity:bool = False
 
@@ -527,6 +528,13 @@ location_table: Dict[str, WOLLocationData] = {
     "Wander Sanity (Region A) - Sharpshootin' Bandits": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True),
     "Wander Sanity (Region A) - Moxious Goblin": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True),
     "Wander Sanity (Region A) - Skeleton of a Beanslinger": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True),
+    "Wander Sanity (Region A) - Cultists Encounter 1 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
+    "Wander Sanity (Region A) - Cultists Encounter 2 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
+    "Wander Sanity (Region A) - Cultists Encounter 3 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
+    "Wander Sanity (Region A) - Cultists Encounter 4 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
+    "Wander Sanity (Region A) - Cultists Encounter 5 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
+    "Wander Sanity (Region A) - Cultists Encounter 6 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
+    "Wander Sanity (Region A) - Cultists Encounter 7 (Pale Horse)": WOLLocationData("Random Encounters A", "Random Encounters A", is_wandersanity=True, pale_horse_only=True),
     "Wander Sanity (Region B) - Quilty-Pantsed Bandit": WOLLocationData("Random Encounters B", "Random Encounters B", is_wandersanity=True),
     "Wander Sanity (Region B) - Scientifically-Minded Bandit": WOLLocationData("Random Encounters B", "Random Encounters B", is_wandersanity=True),
     "Wander Sanity (Region B) - Hightailin' Bandit": WOLLocationData("Random Encounters B", "Random Encounters B", is_wandersanity=True),
