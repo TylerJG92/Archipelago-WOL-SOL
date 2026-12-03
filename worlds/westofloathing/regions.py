@@ -44,7 +44,7 @@ basegame_region_table: Dict[str, Set[str]] = {
     "Clown Campsite": {"Circus", "Danny's Tannery"},
     "Danny's Tannery": set(),
     "Map Region C": {"Rescue Mission", "Fort Alldead", "Lazy-A Dude Ranch", "Humming Cave", "Circus",
-                     "Random Encounters C"},
+                     "Random Encounters C", "Lost Dutch Oven Mine"},
     "The Potemkin Gang": {"Map Region C"},
     "Old Millinery": {"Map Region C"},
     "Abandoned Pickle Factory": {"Map Region C"},
@@ -52,7 +52,7 @@ basegame_region_table: Dict[str, Set[str]] = {
     "Lost Dutch Oven Mine": {"Map Region C"},
     "Rescue Mission": {"Map Region C", "Humming Cave"},
     "Humming Cave": {"Map Region C"},
-    "Fort Alldead": {"Map Region C"},
+    "Fort Alldead": {"Map Region C", "Lost Dutch Oven Mine"},
     "Lazy-A Dude Ranch": {"Map Region C"},
     "Circus": {"Map Region C", "Circus (Inside)"},
     "Circus (Inside)": {"Danny's Tannery"},
@@ -64,7 +64,8 @@ basegame_region_table: Dict[str, Set[str]] = {
     "Map Region D": {"Alexandria Ranch", "Curious Abandoned Well", "Curious Copse", "Fort Treason", "Ghostwood",
                      "Jumbleneck Mine", "Military Cemetery", "Random Encounters D"},
     "Ghostwood": set(),
-    "Soupstock Lode": {"El Vibrato Chamber (SL)"},
+    "Soupstock Lode": {"Soupstock Lode (Elevator Fixed)"},
+    "Soupstock Lode (Elevator Fixed)": {"El Vibrato Chamber (SL)"},
     "El Vibrato Chamber (SL)": set(),
     "Ol' Schmaltz Brewery": set(),
     "Baker Boys' Hideout": set(),
@@ -103,7 +104,7 @@ basegame_region_table: Dict[str, Set[str]] = {
     "El Vibrato Outpost (MMM)": set(),
     "Fort of Darkness": set(),
     "Random Encounters F": set(),
-    "Frisco": {"Map Region G", "Wasco's Comedy Shack", "Roy Bean's House", "Dr. Morton's House"},
+    "Frisco": {"Map Region G", "Wasco's Comedy Shack", "Roy Bean's House", "Dr. Morton's House", "End Credits"},
     "Map Region G": {"Abandoned Mine", "Fort Unnecessary", "Last Custard Stand", "Jeweler's Cabin",
                      "Random Encounters G"},
     "Wasco's Comedy Shack": set(),
@@ -126,6 +127,7 @@ basegame_region_table: Dict[str, Set[str]] = {
     "Moonshine Still": set(),
     "Olive Garden's Homestead": set(),
     "Random Encounters H": set(),
+    "End Credits": set(),
     "Miscellaneous": {"Leatherworkery Crafting", "Master Cookery Crafting", "Progressive Containers"},
     "Leatherworkery Crafting": {"Leatherworkery Crafting (Level 2)", "Leatherworkery Crafting (Level 3)"},
     "Leatherworkery Crafting (Level 2)": set(),
@@ -134,13 +136,34 @@ basegame_region_table: Dict[str, Set[str]] = {
     "Progressive Containers": set()
 }
 
+map_region_ref_table: Dict[str, Set[str]] = {
+    "Region A": {"Dirtwater", "Desert House", "Cavern Canyon", "Map Region A", "The Daveyard", "Fort Cowardice", "Tony's Boots", "Murray's Curiosity & Bean",
+                 "Grady's Fine Leather Goods", "Alexandria's Bookstore", "Shaggy Dog Cave", "Silversmith's House", "Stearns Ranch", "Snakepit Mine", 
+                 "Buttonwillow's Store", "Fort Cowardice", "Wanderin' Sally's Camp", "Random Encounters A", "Danny's Tannery", "The Perfessor's House", "Gun Manor"},
+    "Region B": {"Random Encounters B", "Map Region B", "Butterfield Ranch", "Kaye Ridge Mine", "Dynamite Dan's", "Snake Spring", "Old Mission",
+                 "Destroyed Campsite", "The Big Apple", "Clown Campsite", "Gustavson Gulch", "Railroad Camp (East)"},
+    "Region C": {"Random Encounters C", "Map Region C", "Rescue Mission", "Fort Alldead", "Lazy-A Dude Ranch", "Humming Cave", "Circus", "Lost Dutch Oven Mine", 
+                 "The Potemkin Gang", "Old Millinery", "Abandoned Pickle Factory", "The Silver Plater"},
+    "Region D": {"Random Encounters D", "Map Region D", "Alexandria Ranch", "Curious Abandoned Well", "Curious Copse", "Fort Treason", "Ghostwood",
+                 "Jumbleneck Mine", "Military Cemetery", "Breadwood", "Chuck's House", "Ol' Schmaltz Brewery", "Postal Way Station"},
+    "Region E": {"Random Encounters E", "Map Region E", "Reboot Hill", "Hellstrom Ranch", "Soupstock Lode", "The West Pole", "The Great Garbanzo's Hideout",
+                 "The Old Medicine Show", "Baker Boys' Hideout", "Necromancer's Tower", "Railroad Camp (West)", "Fort Memoriam"},
+    "Region F": {"Random Encounters F", "Map Region F", "Buffalo Pile", "Petting Cemetery", "Kellogg Ranch", "Madness Maw Mine",
+                 "Roy Bean's House", "Fort of Darkness", "Jelly Bean Thieves' Hideout", "Ol' Granddad", "Shroomcave"},
+    "Region G": {"Random Encounters G", "Map Region G", "Abandoned Mine", "Dr. Morton's House", "Fort Unnecessary", "Frisco", "Jeweler's Cabin", 
+                 "Last Custard Stand", "Old Cave"},
+    "Region H": {"Random Encounters H", "Map Region H", "Alamo Rent-A-Mule", "Curious False Mountain", "Curious Flat Plain", "Deepest Delve Mine", 
+                 "Moonshine Still", "Olive Garden's Homestead", "Wasco's Comedy Shack"}
+}
+
 dlc_region_table: Dict[str, Set[str]] = {
     "Gun Manor": {"Gun Manor Hedge Maze", "Gun Manor Carriage House", "Gun Manor Visitor Center",
                   "Gun Manor First Floor"},
-    "Gun Manor Hedge Maze": {"Gun Manor Cellar"},
+    "Gun Manor Hedge Maze": {"Gun Manor Boiler Room"},
     "Gun Manor Carriage House": set(),
     "Gun Manor Visitor Center": set(),
-    "Gun Manor Cellar": {"Gun Manor Laboratory"},
+    "Gun Manor Cellar": {"Gun Manor Laboratory", "Gun Manor Boiler Room"},
+    "Gun Manor Boiler Room": set(),
     "Gun Manor Laboratory": set(),
     "Gun Manor First Floor": {"Gun Manor Cellar", "Gun Manor Parlor", "Gun Manor Kitchen", "Gun Manor Dining Room",
                               "Gun Manor Second Floor"},
@@ -172,3 +195,9 @@ dlc_region_table: Dict[str, Set[str]] = {
 
 combined_dlc_region_table = copy.deepcopy(basegame_region_table | dlc_region_table)
 combined_dlc_region_table["Dirtwater"].add("Gun Manor")
+
+adjusted_base_region_table = copy.deepcopy(basegame_region_table)
+adjusted_base_region_table["Dirtwater"].update({"Frisco", "Fort Alldead", "Railroad Camp (West)", "Roy Bean's House", "Alamo Rent-A-Mule"})
+
+combined_adjusted_dlc_region_table = copy.deepcopy(adjusted_base_region_table | dlc_region_table)
+combined_adjusted_dlc_region_table["Dirtwater"].add("Gun Manor")
