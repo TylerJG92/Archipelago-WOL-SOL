@@ -10,7 +10,7 @@ class EnableDLC(Toggle):
     installed.
     """
     internal_name = "dlc_enabled"
-    display_name = "Gun Manor DLC Randomization Enabled"
+    display_name = "Gun Manor DLC Enabled"
 
 class RandomizeGunManorCoach(Toggle):
     """
