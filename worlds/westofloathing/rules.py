@@ -429,6 +429,9 @@ def set_region_rules(world: "WOLWorld") -> None:
                        state.has("Key-Shaped El Vibrato Device", player))
     #world.multiworld.register_indirect_condition(world.get_region("Alexandria Ranch"), world.get_entrance("Dirtwater -> Alexandria's Bookstore"))
 
+    world.get_entrance("Circus (Inside) -> Danny's Tannery").access_rule = \
+        lambda state: (state.has("Circus Show Ticket", player))
+
     world.get_entrance("Dirtwater -> The Perfessor's House").access_rule = \
         lambda state: state.has("Progressive El Vibrato Device", player, 1)
 
