@@ -125,10 +125,9 @@ def has_elv_key_source(state: CollectionState, world: "WOLWorld") -> bool:
     player = world.player
 
     return (
-            (state.has("Progressive El Vibrato Device", player, 1) and
-            state.can_reach_region("Map Region B", player)) or
-            (state.has("Progressive El Vibrato Device", player, 2) and
-             (state.can_reach_region("Map Region D", player) or
+            (state.has("Progressive El Vibrato Device", player, 2) and #was brought to my attention that even if the player has the 1st device, dosent mean they can use the key maker.
+             (state.can_reach_region("Map Region B", player) or        #transponder is still needed to fight things to grind the scrap needed..
+              state.can_reach_region("Map Region D", player) or
               state.can_reach_region("Map Region E", player)))
     )
 
@@ -428,6 +427,9 @@ def set_region_rules(world: "WOLWorld") -> None:
         lambda state: (state.can_reach_region("Alexandria Ranch", player) and
                        state.has("Key-Shaped El Vibrato Device", player))
     #world.multiworld.register_indirect_condition(world.get_region("Alexandria Ranch"), world.get_entrance("Dirtwater -> Alexandria's Bookstore"))
+
+    world.get_entrance("Circus (Inside) -> Danny's Tannery").access_rule = \
+        lambda state: (state.has("Circus Show Ticket", player))
 
     world.get_entrance("Dirtwater -> The Perfessor's House").access_rule = \
         lambda state: state.has("Progressive El Vibrato Device", player, 1)
@@ -1019,8 +1021,8 @@ def set_location_rules(world: "WOLWorld") -> None:
              lambda state: state.has("Progressive El Vibrato Cylinder", player, 3))
     set_rule(world.get_location("El Vibrato Chamber (Curious False Mountain) - TIMESQUEEZE Cowsbane Seeds"),
              lambda state: state.has("Packet Of Cowsbane Seeds", player) and
-                          (state.can_reach_location("Lazy-A Dude Ranch - Cowsbane Harvest", player) or
-                           state.has("Progressive El Vibrato Cylinder", player, 3)))
+                          #(state.can_reach_location("Lazy-A Dude Ranch - Cowsbane Harvest", player) or #change to glitch logic instead later, this sucked to see in the game.
+                           state.has("Progressive El Vibrato Cylinder", player, 3))
     set_rule(world.get_location("Alamo Rent-A-Mule - Rented a Mule"),
              lambda state: state.can_reach_region("Fort Unnecessary", player))
     set_rule(world.get_location("Curious Flat Plain - Garbage Return"),

@@ -197,7 +197,7 @@ combined_dlc_region_table = copy.deepcopy(basegame_region_table | dlc_region_tab
 combined_dlc_region_table["Dirtwater"].add("Gun Manor")
 
 adjusted_base_region_table = copy.deepcopy(basegame_region_table)
-adjusted_base_region_table["Dirtwater"].update({"Frisco", "Fort Alldead", "Railroad Camp (West)", "Roy Bean's House", "Alamo Rent-A-Mule"})
+adjusted_base_region_table["Dirtwater"].update({"Frisco", "Fort Alldead", "Railroad Camp (West)", "Breadwood", "Roy Bean's House", "Alamo Rent-A-Mule"})
 
 combined_adjusted_dlc_region_table = copy.deepcopy(adjusted_base_region_table | dlc_region_table)
 combined_adjusted_dlc_region_table["Dirtwater"].add("Gun Manor")
