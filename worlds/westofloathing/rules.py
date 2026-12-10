@@ -125,10 +125,9 @@ def has_elv_key_source(state: CollectionState, world: "WOLWorld") -> bool:
     player = world.player
 
     return (
-            (state.has("Progressive El Vibrato Device", player, 1) and
-            state.can_reach_region("Map Region B", player)) or
-            (state.has("Progressive El Vibrato Device", player, 2) and
-             (state.can_reach_region("Map Region D", player) or
+            (state.has("Progressive El Vibrato Device", player, 2) and #was brought to my attention that even if the player has the 1st device, dosent mean they can use the key maker.
+             (state.can_reach_region("Map Region B", player) or        #transponder is still needed to fight things to grind the scrap needed..
+              state.can_reach_region("Map Region D", player) or
               state.can_reach_region("Map Region E", player)))
     )
 
