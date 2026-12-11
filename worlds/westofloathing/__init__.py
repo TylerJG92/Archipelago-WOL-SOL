@@ -53,10 +53,6 @@ class WOLWorld(World):
     item_name_to_id = item_name_to_id
     location_name_to_id = location_name_to_id
 
-    #This should pass the slot data to UT
-    @staticmethod
-    def interpret_slot_data(slot_data: Dict[str, Any]) -> Dict[str, Any]:
-        return slot_data
     #This should allow UT to generate without a yaml
     ut_can_gen_without_yaml = True
 
