@@ -418,7 +418,7 @@ item_table: Dict[str, WOLItemData] = {
     "Ghost Stapler": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Ghostwood Visitor's ID": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Ghostwood Visitor's Permit": WOLItemData(ItemClassification.progression, {"Quest Items"}),
-    "Glass Eye": WOLItemData(ItemClassification.progression, {"Quest Items"}),
+    "Glass Eye": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
     "Goblet Of Blood": WOLItemData(ItemClassification.filler, {"Quest Items"}),
     "Gore-Splattered Scroll": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Gun Manor Carriage House Key": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
