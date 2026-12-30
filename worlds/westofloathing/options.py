@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Dict, Any
 from Options import (DefaultOnToggle, Toggle, StartInventoryPool, Choice, Range, TextChoice, PlandoConnections,
-                     PerGameCommonOptions, OptionGroup, Visibility)
+                     PerGameCommonOptions, OptionGroup, Visibility, OptionSet)
 
 class EnableDLC(Toggle):
     """
@@ -92,7 +92,32 @@ class Horse(Choice):
     option_crazy_horse = 4
     default = option_normal_horse
 
-class BridgeMethodElVibrato(DefaultOnToggle):
+class BridgeMethod(OptionSet):
+    """
+    Determines which bridge construction methods are available to progress to Frisco. Multiple methods may be selected.
+
+    - **El Vibrato Bridge**: Includes the El Vibrato Model Bridge in the randomized item pool. If not selected, the item 
+      is removed from the pool.
+    - **Bone Bridge** (NexMex): Allows the construction of the bridge using the Unlimited Bones perk obtained from the Buffalo 
+      Bone Pile after collecting four NexMex books. If not selected, the books remain in the randomized item pool but are 
+      classified as Useful instead of Progression.
+    - **Lumber Bridge** (Breadwood Quests): Allows Breadwood to construct the bridge after completing five quests for them. If not 
+      selected, the associated items and quests remain available, but Breadwood cannot construct the bridge.
+
+    - **Random (Single)** or **Random (Multiple)**: Overrides any other selection in the set and instead will select a Single or
+      Multiple options based on what is stated. **If** both Random Options are added to the set it will default to Random 
+      (Multiple).
+      Note: Multiple can select 1-3 methods.
+
+    Note: At least one bridge method must be enabled. If no methods are selected, one will be randomly enabled during generation.
+    """
+    internal_name = "bridge_method"
+    display_name = "Bridge Method"
+    valid_keys = {"El Vibrato Bridge", "Bone Bridge", "Lumber Bridge", "Random (Single)", "Random (Multiple)"}
+    default = {"El Vibrato Bridge", "Bone Bridge", "Lumber Bridge"}
+
+class BridgeMethodElVibrato(Toggle):
+    visibility = Visibility.spoiler
     """
     This option if enabled will allow the "El Vibrato Model Bridge" to remain in the item randomized pool.
     If disabled the item will be removed from the pool and thus you cannot use this option to progress to Frisco with.
@@ -102,7 +127,8 @@ class BridgeMethodElVibrato(DefaultOnToggle):
     internal_name = "el_vib_bridge_enabled"
     display_name = "Bridge Method: El Vibrato Model Bridge"
 
-class BridgeMethodNecro(DefaultOnToggle):
+class BridgeMethodNecro(Toggle):
+    visibility = Visibility.spoiler
     """
     This option if enabled will allow the collection of 4 NexMex books and being able to get the Unlimited Bones perk from
     the Buffalo Bone Pile to be used to create the bridge to Frisco.
@@ -114,7 +140,8 @@ class BridgeMethodNecro(DefaultOnToggle):
     internal_name = "necro_bridge_enabled"
     display_name = "Bridge Method: NexMex Bone Bridge"
 
-class BridgeMethodBreadwood(DefaultOnToggle):
+class BridgeMethodBreadwood(Toggle):
+    visibility = Visibility.spoiler
     """
     This option if enabled will allow the completion of 5 quests for Breadwood to be able to have them build the bridge
     to Frisco.
@@ -153,7 +180,37 @@ class AllBreadwoodQuests(Toggle):
     internal_name = "all_breadwood_quests"
     display_name = "(Breadwood Lumber Bridge Vanilla) Increase number of Breadwood quests?"
 
-class NortonMethodCElVib(DefaultOnToggle):
+class NortonMethod(OptionSet):
+    """
+    Determines which methods are available to defeat Norton and complete the game. Multiple methods may be selected.
+
+    - **El Vibrato Crown**: Allows the El Vibrato Crown to be given to Norton. If not selected, the Crown remains in the 
+      randomized item pool but is classified as Useful instead of Progression and cannot be given to Norton.
+    - **Necromancer Crown**: Includes The Necromancer's Crown in the randomized item pool as a method of completing the 
+      game. If not selected, the Crown is removed from the pool.
+    - **Gold Tooth Crown**: Allows the Gold Tooth Crown to be given to Norton. If not selected, the Crown remains in the 
+      randomized item pool but is classified as Useful instead of Progression and cannot be given to Norton.
+    - **Turnip Crown**: Allows the Turnip Crown to be given to Norton. If not selected, the Crown remains in the randomized 
+      item pool but is classified as Useful instead of Progression and cannot be given to Norton.
+    - **Honey Jelly Bean**: Includes the Honey Jelly Bean in the randomized item pool and allows the player to complete the 
+      game through the Runaway Train quest. If not selected, the Honey Jelly Bean and all items exclusively used during the 
+      Runaway Train quest are removed from the randomized item pool, and the quest is no longer available as a method of 
+      completing the game.
+
+    - **Random (Single)** or **Random (Multiple)**: Overrides any other selection in the set and instead will select a Single or
+        Multiple options based on what is stated. **If** both Random Options are added to the set it will default to Random 
+        (Multiple).
+        Note: Multiple can select 1-5 Methods.
+
+    Note: At least one Norton method must be enabled. If no methods are selected, one will be randomly enabled during generation.
+    """
+    internal_name = "norton_method"
+    display_name = "Norton Method"
+    valid_keys = {"El Vibrato Crown", "Necromancer Crown", "Gold Tooth Crown", "Turnip Crown", "Honey Jelly bean", "Random (Single)", "Random (Multiple)"}
+    default = {"El Vibrato Crown", "Necromancer Crown", "Gold Tooth Crown", "Turnip Crown", "Honey Jelly bean"}
+
+class NortonMethodCElVib(Toggle):
+    visibility = Visibility.spoiler
     """
     If enabled this option allows the item "El Vibrato Crown" to be added to the loot needed to complete the game.
 
@@ -165,7 +222,8 @@ class NortonMethodCElVib(DefaultOnToggle):
     internal_name = "el_crown_enabled"
     display_name = "Norton Method: El Vibrato Crown"
 
-class NortonMethodCNecro(DefaultOnToggle):
+class NortonMethodCNecro(Toggle):
+    visibility = Visibility.spoiler
     """
     If enabled this option allows the item "The Necromancer's Crown" to be added to the loot needed to complete the game.
 
@@ -177,7 +235,8 @@ class NortonMethodCNecro(DefaultOnToggle):
     internal_name = "necro_crown_enabled"
     display_name = "Norton Method: The Necromancer's Crown"
 
-class NortonMethodCGoldTooth(DefaultOnToggle):
+class NortonMethodCGoldTooth(Toggle):
+    visibility = Visibility.spoiler
     """
     If enabled this option allows the item "Gold Tooth Crown" to be added to the loot needed to complete the game.
 
@@ -189,7 +248,8 @@ class NortonMethodCGoldTooth(DefaultOnToggle):
     internal_name = "gold_crown_enabled"
     display_name = "Norton Method: Gold Tooth Crown"
 
-class NortonMethodCTurnip(DefaultOnToggle):
+class NortonMethodCTurnip(Toggle):
+    visibility = Visibility.spoiler
     """
     If enabled this option allows the item "Turnip Crown" to be added to the loot needed to complete the game. 
 
@@ -201,7 +261,8 @@ class NortonMethodCTurnip(DefaultOnToggle):
     internal_name = "turnip_crown_enabled"
     display_name = "Norton Method: Turnip Crown"
 
-class NortonMethodHoneyBean(DefaultOnToggle):
+class NortonMethodHoneyBean(Toggle):
+    visibility = Visibility.spoiler
     """
     If enabled this option allows the item "Honey Jelly Bean" to be added to the loot needed to complete the game. 
     Additionally the player will need to be aware they will have to complete the Train Heist quest before completion.
@@ -283,11 +344,13 @@ class WOLOptions(PerGameCommonOptions):
     haystack_sanity: HaystackSanity
     unbreakable_tools: UnbreakableTools
     deathlink_enabled: Deathlink
+    bridge_method: BridgeMethod
     el_vib_bridge_enabled: BridgeMethodElVibrato
     necro_bridge_enabled: BridgeMethodNecro
     breadwood_bridge_enabled: BridgeMethodBreadwood
     bridge_quest_enabled: BridgeMethodQuest
     all_breadwood_quests: AllBreadwoodQuests
+    norton_method: NortonMethod
     el_crown_enabled: NortonMethodCElVib
     necro_crown_enabled: NortonMethodCNecro
     gold_crown_enabled: NortonMethodCGoldTooth
@@ -308,6 +371,7 @@ wol_option_groups = [
     ], True),
 
     OptionGroup("Mid Game Bridge Options", [
+        BridgeMethod,
         BridgeMethodElVibrato,
         BridgeMethodNecro,
         BridgeMethodBreadwood,
@@ -316,6 +380,7 @@ wol_option_groups = [
     ], True),
 
     OptionGroup("End Game Norton Options", [
+        NortonMethod,
         NortonMethodCTurnip,
         NortonMethodCGoldTooth,
         NortonMethodCNecro,
@@ -331,9 +396,9 @@ wol_option_groups = [
     ]),
 
     OptionGroup("DLC Options", [
-            EnableDLC,
-            RandomizeGunManorCoach
-        ], True),
+        EnableDLC,
+        RandomizeGunManorCoach
+    ], True),
 ]
 
 wol_option_presets: Dict[str, Dict[str, Any]] = {

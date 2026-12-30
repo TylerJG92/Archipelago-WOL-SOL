@@ -59,7 +59,52 @@ class WOLWorld(World):
     # This now fixes a lot of the indirect condition problems we were having.
     explicit_indirect_conditions = False
 
+    def method_selection(self) -> None:
+        bridge_dict: Dict[str, Any] = {
+            "El Vibrato Bridge": self.options.el_vib_bridge_enabled,
+            "Bone Bridge": self.options.necro_bridge_enabled,
+            "Lumber Bridge": self.options.breadwood_bridge_enabled
+        }
+        norton_dict: Dict[str, Any] = {
+            "El Vibrato Crown": self.options.el_crown_enabled,
+            "Necromancer Crown": self.options.necro_crown_enabled,
+            "Gold Tooth Crown": self.options.gold_crown_enabled,
+            "Turnip Crown": self.options.turnip_crown_enabled,
+            "Honey Jelly bean": self.options.honey_jellybean_enabled
+        }
+        bridge = self.options.bridge_method.value
+        norton = self.options.norton_method.value
+        bridge_ops: List[str] = []
+        norton_ops: List[str] = []
+
+        if "Random (Multiple)" in bridge:
+            bridge_ops = self.random.sample(sorted(self.options.bridge_method.default), self.random.randint(1, 3))
+        elif "Random (Single)" in bridge or not bridge:
+            bridge_ops = self.random.sample(sorted(self.options.bridge_method.default), 1)
+        else:
+            for choice in bridge:
+                bridge_ops.append(choice)
+
+        if "Random (Multiple)" in norton:
+            norton_ops = self.random.sample(sorted(self.options.norton_method.default), self.random.randint(1, 5))
+        elif "Random (Single)" in norton or not norton:
+            norton_ops = self.random.sample(sorted(self.options.norton_method.default), 1)
+        else:
+            for choice in norton:
+                norton_ops.append(choice)
+
+        for b_op in bridge_ops:
+            bridge_choice = bridge_dict[b_op]
+            bridge_choice.value = True
+
+        for n_op in norton_ops:
+            norton_choice = norton_dict[n_op]
+            norton_choice.value = True
+        
     def generate_early(self):
+
+        self.method_selection()
+
         if (not self.options.el_vib_bridge_enabled and
             not self.options.necro_bridge_enabled and
             not self.options.breadwood_bridge_enabled):
