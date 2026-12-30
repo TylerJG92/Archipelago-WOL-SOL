@@ -144,6 +144,9 @@ class WOLWorld(World):
 
         if not self.options.honey_jellybean_enabled:
             items_to_create["Honey Jelly Bean"] = 0
+            for item, data in item_table.items():
+                if data.runaway_train_quest:
+                    items_to_create[item] = 0
 
         if not self.options.dlc_enabled:
             for item, data in item_table.items():

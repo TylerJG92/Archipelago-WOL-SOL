@@ -8,6 +8,7 @@ class WOLItemData(NamedTuple):
     is_dlc: bool = False
     is_wandersanity: bool = False
     is_cratesanity: bool = False
+    runaway_train_quest: bool = False
     prog_region_lock: bool = False
     region_lock: bool = False
     chaos_diff: int = 0
@@ -383,7 +384,7 @@ item_table: Dict[str, WOLItemData] = {
     "Buffalo Pile Locker Key": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Buffalo Soldier Diagram": WOLItemData(ItemClassification.useful, {"Quest Items"}),
     "Burned Scroll": WOLItemData(ItemClassification.progression, {"Quest Items", "Necromancer Clues"}),
-    "Cargo Car Key": WOLItemData(ItemClassification.useful, {"Quest Items"}),
+    "Cargo Car Key": WOLItemData(ItemClassification.useful, {"Quest Items"}, runaway_train_quest=True),
     "Charred Locket": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Child's Bracelet": WOLItemData(ItemClassification.useful, {"Quest Items"}),
     "Chili Sin Pistoles": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
@@ -400,7 +401,7 @@ item_table: Dict[str, WOLItemData] = {
     "Demi-Culverin Cannonball": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Desert Ape Skeleton": WOLItemData(ItemClassification.filler, {"Quest Items"}),
     "Dictionary Page (Poach)": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
-    "Dining Car Key": WOLItemData(ItemClassification.useful, {"Quest Items"}),
+    "Dining Car Key": WOLItemData(ItemClassification.useful, {"Quest Items"}, runaway_train_quest=True),
     "Discipline Slip": WOLItemData(ItemClassification.progression, {"Quest Items", "Necromancer Clues"}),
     "Progressive El Vibrato Device": WOLItemData(ItemClassification.progression, {"Quest Items"}, 3),
     "El Vibrato Cross": WOLItemData(ItemClassification.progression, {"Quest Items"}),
@@ -457,7 +458,7 @@ item_table: Dict[str, WOLItemData] = {
     "Owl Camera": WOLItemData(ItemClassification.filler, {"Quest Items"}),
     "Packrat Skeleton": WOLItemData(ItemClassification.filler, {"Quest Items"}),
     "Paper Bag": WOLItemData(ItemClassification.progression, {"Quest Items"}),
-    "Passenger Car Key": WOLItemData(ItemClassification.useful, {"Quest Items"}),
+    "Passenger Car Key": WOLItemData(ItemClassification.useful, {"Quest Items"}, runaway_train_quest=True),
     "Photo Of L'ardest": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
     "Picture Of Mary Stearns": WOLItemData(ItemClassification.filler, {"Quest Items"}),
     "Plaid Skirt": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
@@ -471,7 +472,7 @@ item_table: Dict[str, WOLItemData] = {
     "Saute Knife": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Shaker Of Saltpeter": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Sharpened Ghost Pencil": WOLItemData(ItemClassification.progression, {"Quest Items"}),
-    "Shaving Cream Pie": WOLItemData(ItemClassification.useful, {"Quest Items"}),
+    "Shaving Cream Pie": WOLItemData(ItemClassification.useful, {"Quest Items"}, runaway_train_quest=True),
     "Shower Curtain": WOLItemData(ItemClassification.progression, {"Quest Items"}, is_dlc=True),
     "Silver-Plated Barbed Wire": WOLItemData(ItemClassification.progression, {"Quest Items"}),
     "Skull With An Odd Tag On It": WOLItemData(ItemClassification.filler, {"Quest Items"}),
