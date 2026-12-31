@@ -95,11 +95,11 @@ class WOLWorld(World):
 
         for b_op in bridge_ops:
             bridge_choice = bridge_dict[b_op]
-            bridge_choice.value = True
+            bridge_choice.value = 1
 
         for n_op in norton_ops:
             norton_choice = norton_dict[n_op]
-            norton_choice.value = True
+            norton_choice.value = 1
         
     def generate_early(self):
 
